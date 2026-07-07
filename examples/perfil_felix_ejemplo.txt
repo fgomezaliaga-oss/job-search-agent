@@ -1,0 +1,124 @@
+========================================
+EJEMPLO DE PERFIL REAL - Félix Gómez
+========================================
+
+Este es un ejemplo REAL de un perfil completo. Úsalo como guía
+para crear el tuyo propio.
+
+CANDIDATO: Félix Ignacio Gómez Aliaga
+- 22 años experiencia TI, sector financiero/bancario
+- Especialista Data & Cloud: GCP (BigQuery, DataFusion, Looker, DataProc, Kubernetes)
+- 12 años liderando equipos multidisciplinarios de TI
+- Certificaciones: GCP Digital Leader, PMI-ACP, Team Kanban Practitioner; Diploma IA
+- Stack: ETL (Talend, Pentaho), Oracle/SQL Server/PostgreSQL, PowerBI/Tableau/Looker
+- Metodologías Ágiles: Scrum, Kanban; también Gestión de Proyectos PMI
+- Desarrollo: Java, Python, .NET, HTML5/JS, Microservicios, APIs, CI/CD
+- Roles objetivo: Project Manager, Program Manager, IT Manager, Data Manager, Delivery Manager
+- Salario mínimo: USD 60,000/año
+- Modalidad: remoto preferido; híbrido aceptable
+- Idiomas: Español nativo, Inglés intermedio
+
+🔹 BÚSQUEDAS ADZUNA (Félix):
+País: US, UK
+Términos: "tech manager", "data manager", "IT manager"
+Exclusiones: "junior", "intern"
+
+🔹 BÚSQUEDAS GETONBOARD (Félix):
+Categorías: operations-management, innovation-agile
+
+========================================
+AHORA CREA EL TUYO PROPIO
+========================================
+
+Copia este formato y reemplaza con tu información:
+
+CANDIDATO: [Tu Nombre Completo]
+- [X] años experiencia en [Tu Sector/Industria]
+- Especialista en [Tu Área]: [Tus Tecnologías Principales]
+- [Y] años liderando [Tipo de Equipos] (elimina si no aplica)
+- Certificaciones: [Tus Certificaciones] (o "Ninguna")
+- Stack: [Tus Herramientas y Lenguajes Detallados]
+- Metodologías: [Tus Metodologías] (ej: Agile, Scrum, Kanban, Waterfall)
+- Desarrollo/Skills: [Otros Skills Relevantes]
+- Roles objetivo: [Rol 1], [Rol 2], [Rol 3], [Rol 4]
+- Salario mínimo: USD [Monto]/año
+- Modalidad: [remoto/híbrido/presencial]
+- Idiomas: [Idioma 1 nivel], [Idioma 2 nivel]
+
+🔹 TUS BÚSQUEDAS ADZUNA:
+País: [us, gb, au, ca, de, etc.]
+Términos: "[tu rol] [tus tecnologías]"
+Exclusiones: "[lo que quieres evitar]"
+
+🔹 TUS BÚSQUEDAS GETONBOARD (solo LATAM):
+Categorías: [programming, design, operations-management, etc.]
+
+
+========================================
+EJEMPLOS DE PERFILES COMPLETOS
+========================================
+
+EJEMPLO 1 - Desarrolladora Frontend:
+---------------------------------------
+CANDIDATO: María González
+- 5 años experiencia en desarrollo de software, sector tecnología
+- Especialista en Frontend: React, TypeScript, Next.js, TailwindCSS
+- 2 años liderando equipo de desarrollo frontend de 4 personas
+- Certificaciones: AWS Certified Developer, Scrum Master CSM
+- Stack: JavaScript/TypeScript, React, Next.js, Node.js, PostgreSQL, Docker, AWS
+- Metodologías: Agile, Scrum, CI/CD, TDD
+- Desarrollo: APIs REST, GraphQL, Jest, React Testing Library, Storybook
+- Roles objetivo: Senior Frontend Developer, Tech Lead Frontend, Full-stack Engineer
+- Salario mínimo: USD 70,000/año
+- Modalidad: 100% remoto preferido
+- Idiomas: Español nativo, Inglés fluido (C1)
+
+🔹 Búsquedas Adzuna: us, gb
+Términos: "senior frontend developer react", "tech lead frontend"
+Exclusiones: "junior", "intern", "entry level"
+
+🔹 Búsquedas GetOnBoard: programming
+
+
+EJEMPLO 2 - Data Engineer:
+---------------------------------------
+CANDIDATO: Carlos Rodríguez
+- 7 años experiencia en ingeniería de datos, sector fintech
+- Especialista en Data Engineering: Python, Spark, Airflow, Snowflake, AWS
+- 3 años como Data Engineer Senior en startups
+- Certificaciones: AWS Certified Data Analytics, Databricks Certified
+- Stack: Python, SQL, Apache Spark, Airflow, dbt, Snowflake, Redshift, S3
+- Metodologías: Agile, DataOps, CI/CD para pipelines de datos
+- Desarrollo: ETL/ELT, Data Warehousing, Data Lakehouse, Real-time streaming (Kafka)
+- Roles objetivo: Senior Data Engineer, Lead Data Engineer, Data Architect
+- Salario mínimo: USD 90,000/año
+- Modalidad: remoto o híbrido (máximo 2 días presenciales)
+- Idiomas: Español nativo, Inglés fluido, Portugués básico
+
+🔹 Búsquedas Adzuna: us, ca, au
+Términos: "senior data engineer python", "data architect", "lead data engineer"
+Exclusiones: "junior", "intern", "analyst"
+
+🔹 Búsquedas GetOnBoard: data-business-intelligence
+
+
+EJEMPLO 3 - Product Manager:
+---------------------------------------
+CANDIDATO: Ana Martínez
+- 8 años experiencia en product management, sector SaaS B2B
+- Especialista en Product Strategy: Discovery, UX research, Analytics, Roadmapping
+- 4 años como Product Manager liderando productos de 0 a escala
+- Certificaciones: Certified Scrum Product Owner (CSPO), Product Management Certification (ProductSchool)
+- Stack: Jira, Figma, Mixpanel, Amplitude, SQL, Python (básico), A/B testing
+- Metodologías: Lean Startup, Jobs-to-be-Done, OKRs, Agile/Scrum
+- Skills: User Research, Data Analysis, Go-to-Market, Stakeholder Management
+- Roles objetivo: Senior Product Manager, Lead Product Manager, Director of Product
+- Salario mínimo: USD 100,000/año
+- Modalidad: remoto preferido, híbrido aceptable
+- Idiomas: Español nativo, Inglés nativo
+
+🔹 Búsquedas Adzuna: us, uk, de
+Términos: "senior product manager", "lead product manager", "director product"
+Exclusiones: "junior", "intern", "associate"
+
+🔹 Búsquedas GetOnBoard: product-management, innovation-agile

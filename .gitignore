@@ -1,0 +1,49 @@
+# Environment variables (CRÍTICO - contiene API keys)
+.env
+.env.local
+.env.*.local
+.env.BACKUP
+
+# Datos del usuario (contiene resultados personales de búsqueda)
+shared/jobs_encontrados.json
+shared/jobs_encontrados.html
+shared/debug_scores.jsonl
+shared/*.json
+shared/*.html
+shared/*.jsonl
+
+# Datos de N8N (volumen Docker)
+n8n_data/
+
+# Infraestructura (contiene estado de terraform con posibles secrets)
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/terraform.tfvars
+infra/.terraform/
+
+# Directorio de resultados (resultados personales)
+results/
+
+# Documentación personal (no para repo público)
+ANALISIS_PROYECTO.md
+RESUMEN_EJECUTIVO.md
+LINKEDIN_POST.md
+CHECKLIST_PUBLICACION.md
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

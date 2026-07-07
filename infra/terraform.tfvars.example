@@ -1,0 +1,24 @@
+# ============================================================
+# AGENT RECRUITER — VARIABLES
+# Copia este archivo a terraform.tfvars y completa los valores.
+# NUNCA subas terraform.tfvars a git.
+# ============================================================
+
+# --- GCP (mismos valores que marketing-agent-infra) ---
+gcp_project_id = "eva-marketing-x-agent"
+gcp_region     = "us-central1"
+gcp_zone       = "us-central1-a"
+vm_name        = "marketing-agent"
+
+# --- ADZUNA (registrarse gratis en developer.adzuna.com) ---
+adzuna_app_id  = "TU_APP_ID"
+adzuna_app_key = "TU_APP_KEY"
+
+# --- CALLMEBOT WHATSAPP ---
+# 1. Agrega +34 644 59 34 79 en contactos como "CallMeBot"
+# 2. Envíale: "I allow callmebot to send me messages"
+# 3. Te responde con tu apikey
+callmebot_api_key = "TU_CALLMEBOT_APIKEY"
+
+# NOTA: CLAUDE_API_KEY ya existe en la VM (marketing-agent-infra la provisionó)
+# No es necesario volver a configurarla aquí.

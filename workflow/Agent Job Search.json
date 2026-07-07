@@ -1,0 +1,530 @@
+{
+  "name": "Agent Job Search",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { country: 'gb', what: 'tech manager', what_exclude: 'junior intern' } },\n  { json: { country: 'us', what: 'tech manager', what_exclude: 'junior intern' } }\n];"
+      },
+      "id": "7e6fc19b-f85b-482a-88a5-d36a9f991b5a",
+      "name": "Configurar Adzuna",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2064,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const GBP_TO_USD = 1.27;\nconst jobs = [];\nfor (const item of $input.all()) {\n  const results = item.json.results || [];\n  for (const job of results) {\n    const location = job.location?.display_name || 'N/A';\n    const isUK = (job.redirect_url || '').includes('/gb/');\n    const minSalary = job.salary_min ? Math.round(isUK ? job.salary_min * GBP_TO_USD : job.salary_min) : null;\n    const maxSalary = job.salary_max ? Math.round(isUK ? job.salary_max * GBP_TO_USD : job.salary_max) : null;\n    jobs.push({\n      json: {\n        id: String(job.id),\n        title: job.title,\n        company: job.company?.display_name || 'N/A',\n        location: location,\n        modality: job.contract_type || 'N/A',\n        min_salary: minSalary,\n        max_salary: maxSalary,\n        published_at: job.created ? job.created.split('T')[0] : 'N/A',\n        url: job.redirect_url || '',\n        description: (job.description || '').substring(0, 400),\n        functions: '',\n        benefits: '',\n        source: isUK ? 'Adzuna UK' : 'Adzuna US'\n      }\n    });\n  }\n}\nreturn jobs;"
+      },
+      "id": "9299268d-957c-4e54-98b2-dc5a0d5d927c",
+      "name": "Extraer Jobs Adzuna",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1472,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { category: 'operations-management', label: 'Operations / Management' } },\n  { json: { category: 'innovation-agile', label: 'Innovation & Agile' } }\n];"
+      },
+      "id": "6819357c-1ef4-44c7-815f-1bed50b90235",
+      "name": "Configurar GetOnBoard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2064,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://www.getonbrd.com/api/v0/categories/{{ $json.category }}/jobs",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "50"
+            },
+            {
+              "name": "expand[]",
+              "value": "company"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 3000
+            }
+          }
+        }
+      },
+      "id": "435db65d-675d-4f97-b4ad-a174721c369d",
+      "name": "Buscar en GetOnBoard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -1776,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const stripHtml = html => (html || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();\nconst jobs = [];\nfor (const item of $input.all()) {\n  const data = item.json.data || [];\n  for (const job of data) {\n    const attrs = job.attributes;\n    jobs.push({\n      json: {\n        id: `gob_${job.id}`,\n        title: attrs.title,\n        company: attrs.company?.data?.attributes?.name || 'N/A',\n        location: (attrs.countries || ['Remote']).join(', '),\n        modality: attrs.remote_modality || 'N/A',\n        min_salary: attrs.min_salary ? attrs.min_salary * 12 : null,\n        max_salary: attrs.max_salary ? attrs.max_salary * 12 : null,\n        published_at: new Date(attrs.published_at * 1000).toISOString().split('T')[0],\n        url: `https://www.getonbrd.com/jobs/${job.id}`,\n        description: stripHtml(attrs.description),\n        functions: stripHtml(attrs.functions),\n        benefits: stripHtml(attrs.benefits),\n        source: 'GetOnBoard Chile'\n      }\n    });\n  }\n}\nreturn jobs;"
+      },
+      "id": "69a5b907-e0c5-4e10-8845-f7bd6a1f6252",
+      "name": "Extraer Jobs GetOnBoard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1472,
+        944
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "683d0027-e95a-4f13-b29f-6dd1cc43f59d",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        -1264,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 12 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "2eacf1a3-a6e1-4580-9df3-244d009daee6",
+      "name": "9AM Chile Lun-Vie1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2256,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "seconds"
+      },
+      "id": "0067e40d-e188-4d6e-9ba5-c0cca99bc0e5",
+      "name": "Esperar 3s entre búsquedas1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        -1872,
+        464
+      ],
+      "webhookId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.adzuna.com/v1/api/jobs/{{ $json.country }}/search/1",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "app_id",
+              "value": "={{ $env.ADZUNA_APP_ID }}"
+            },
+            {
+              "name": "app_key",
+              "value": "={{ $env.ADZUNA_APP_KEY }}"
+            },
+            {
+              "name": "what",
+              "value": "={{ $json.what }}"
+            },
+            {
+              "name": "what_exclude",
+              "value": "={{ $json.what_exclude }}"
+            },
+            {
+              "name": "results_per_page",
+              "value": "20"
+            },
+            {
+              "name": "sort_by",
+              "value": "date"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5000
+            }
+          }
+        }
+      },
+      "id": "293e8902-1034-4e97-9a1d-e2b2bfacbd1d",
+      "name": "Buscar en Adzuna1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -1664,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all();"
+      },
+      "id": "f22629bf-681b-41be-af88-06ac8eb9776b",
+      "name": "Deduplicar Jobs1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1072,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const job = item.json;\n  const salaryMin = job.min_salary ? `USD ${job.min_salary.toLocaleString()}/año` : 'No especificado';\n  const salaryMax = job.max_salary ? `USD ${job.max_salary.toLocaleString()}/año` : 'No especificado';\n  const description = (job.description || '').substring(0, 400);\n  const functions = (job.functions || '').substring(0, 300);\n  const benefits = (job.benefits || '').substring(0, 200);\n\n  const prompt = `Evalúa este empleo para el candidato. Sé GENEROSO: si hay duda, puntúa hacia arriba.\n\nCANDIDATO: Félix Gómez\n- 22 años experiencia TI, sector financiero/bancario\n- Especialista Data & Cloud: GCP (BigQuery, DataFusion, Looker, DataProc, Kubernetes)\n- 12 años liderando equipos multidisciplinarios de TI\n- Certs: GCP Digital Leader, PMI-ACP, Team Kanban Practitioner; Diploma IA en curso\n- Stack: ETL (Talend, Pentaho), Oracle/SQL Server/PostgreSQL, PowerBI/Tableau/Looker\n- Ágil (Scrum, Kanban) y PMI; Java, Python, .NET, APIs, CI/CD\n- Roles objetivo: Project Manager, Program Manager, IT Manager, Data Manager, Delivery Manager\n- Salario mínimo: USD 60,000/año\n- Modalidad: remoto preferido; híbrido aceptable\n- Inglés: intermedio\n\nEMPLEO:\nTítulo: ${job.title}\nEmpresa: ${job.company}\nUbicación: ${job.location}\nModalidad: ${job.modality}\nFuente: ${job.source}\nSalario mínimo: ${salaryMin}\nSalario máximo: ${salaryMax}\nDescripción: ${description}\nFunciones: ${functions}\nBeneficios: ${benefits}\n\nReglas de puntuación:\n- Score 8-10: Rol senior de gestión/liderazgo TI, salario >= USD 60k (o no especificado), stack compatible\n- Score 6-7: Buen rol pero algo no ideal (salario justo, híbrido, tecnología parcial)\n- Score 4-5: Posible pero con desventajas claras\n- Score 1-3: No aplica (junior, salario muy bajo confirmado, sin relación con TI)\n- Si el salario NO está especificado, asume competitivo para senior (no penalices)\n- Roles IT/Data/Project/Program Manager sin salario = score mínimo 6\n\nResponde ÚNICAMENTE JSON válido:\n{\"score\": <1-10>, \"reason\": \"<motivo, máx 20 palabras>\", \"highlights\": [\"<punto positivo 1>\", \"<punto positivo 2>\"]}`;\n\n  return {\n    json: {\n      jobData: job,\n      claudeBody: {\n        model: 'claude-haiku-4-5-20251001',\n        max_tokens: 300,\n        messages: [{ role: 'user', content: prompt }]\n      }\n    }\n  };\n});"
+      },
+      "id": "19d53aec-036e-437c-9992-8ae8eebe8037",
+      "name": "Preparar Request Claude1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -864,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.CLAUDE_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.claudeBody) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          }
+        }
+      },
+      "id": "59df0e8a-784e-492c-91e2-3966659b6700",
+      "name": "Claude Evalua Job1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -672,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const claudeResponses = $input.all();\nconst preparar = $('Preparar Request Claude1').all();\n\nreturn claudeResponses.map((response, i) => {\n  const claudeResponse = response.json;\n  const jobData = preparar[i]?.json?.jobData || {};\n\n  const rawText = claudeResponse.content?.[0]?.text || '{\"score\":0,\"reason\":\"Error\",\"highlights\":[]}';\n\n  let parsed;\n  try {\n    const match = rawText.match(/\\{[\\s\\S]*?\\}/);\n    parsed = match ? JSON.parse(match[0]) : { score: 0, reason: 'Parse error', highlights: [] };\n  } catch (e) {\n    parsed = { score: 0, reason: 'Error: ' + e.message, highlights: [] };\n  }\n\n  return {\n    json: {\n      id: jobData.id,\n      title: jobData.title,\n      company: jobData.company,\n      location: jobData.location,\n      modality: jobData.modality,\n      min_salary: jobData.min_salary,\n      max_salary: jobData.max_salary,\n      url: jobData.url,\n      published_at: jobData.published_at,\n      source: jobData.source,\n      score: parsed.score || 0,\n      reason: parsed.reason || '',\n      highlights: parsed.highlights || []\n    }\n  };\n});"
+      },
+      "id": "e401b6bd-98a1-4e32-9c1c-1ea163e22aad",
+      "name": "Parsear Score1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst logPath = '/data/shared/debug_scores.jsonl';\nconst lines = $input.all().map(item => JSON.stringify({\n  score: item.json.score,\n  title: item.json.title,\n  company: item.json.company,\n  location: item.json.location,\n  source: item.json.source,\n  min_salary: item.json.min_salary,\n  max_salary: item.json.max_salary,\n  reason: item.json.reason\n})).join('\\n') + '\\n';\nfs.appendFileSync(logPath, lines, 'utf8');\nreturn $input.all();"
+      },
+      "id": "058624cf-a9b9-42d8-90d4-53f135367555",
+      "name": "Debug Scores1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-score-gte-5",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b235aa07-98cc-40ec-b304-d961d0e922d3",
+      "name": "Score >= 5?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst filePath = '/data/shared/jobs_encontrados.json';\n\nlet jobs = [];\nif (fs.existsSync(filePath)) {\n  try { jobs = JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch(e) { jobs = []; }\n}\n\nconst existingIds = new Set(jobs.map(j => String(j.id)));\nfor (const item of $input.all()) {\n  const job = item.json;\n  if (!existingIds.has(String(job.id))) {\n    jobs.push({\n      id: job.id,\n      fecha: new Date().toISOString(),\n      score: job.score,\n      titulo: job.title,\n      empresa: job.company,\n      ubicacion: job.location,\n      modality: job.modality || 'N/A',\n      salario_min: job.min_salary,\n      salario_max: job.max_salary,\n      razon: job.reason,\n      highlights: job.highlights || [],\n      url: job.url,\n      source: job.source || 'N/A'\n    });\n  }\n}\n\njobs.sort((a, b) => b.score - a.score);\nfs.writeFileSync(filePath, JSON.stringify(jobs, null, 2), 'utf8');\n\nfunction scoreColor(s) {\n  if (s >= 8) return '#22c55e';\n  if (s >= 6) return '#f59e0b';\n  return '#ef4444';\n}\nfunction salaryStr(j) {\n  if (j.salario_min && j.salario_max) return `USD ${j.salario_min.toLocaleString()} – ${j.salario_max.toLocaleString()}/año`;\n  if (j.salario_min) return `Desde USD ${j.salario_min.toLocaleString()}/año`;\n  return 'No especificado';\n}\nfunction sourceBadge(s) {\n  const colors = { 'Adzuna UK': '#6366f1', 'Adzuna US': '#3b82f6', 'GetOnBoard Chile': '#10b981' };\n  const color = colors[s] || '#6b7280';\n  return `<span style=\"background:${color};color:#fff;padding:1px 7px;border-radius:10px;font-size:10px\">${s}</span>`;\n}\n\nconst rows = jobs.map(j => {\n  const color = scoreColor(j.score);\n  const badge = j.score >= 7 ? `<span style=\"background:${color};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;margin-left:6px\">destacado</span>` : '';\n  const barW = (j.score / 10 * 100).toFixed(0);\n  const hlItems = (j.highlights || []).map(h => `<li>${h}</li>`).join('');\n  return `<tr>\n    <td>\n      <a href=\"${j.url}\" target=\"_blank\" style=\"color:#3b82f6;font-weight:600\">${j.titulo}</a>\n      ${sourceBadge(j.source)}<br>\n      <small style=\"color:#9ca3af\">${j.empresa} · ${j.ubicacion} · ${j.modality}</small><br>\n      <small style=\"color:#6b7280\">${salaryStr(j)}</small>\n    </td>\n    <td style=\"white-space:nowrap\">\n      <div style=\"display:flex;align-items:center;gap:6px\">\n        <div style=\"width:80px;background:#374151;border-radius:4px;height:8px\"><div style=\"width:${barW}%;background:${color};height:8px;border-radius:4px\"></div></div>\n        <strong style=\"color:${color}\">${j.score}</strong>${badge}\n      </div>\n    </td>\n    <td style=\"color:#d1d5db;font-size:13px\">${j.razon}</td>\n    <td><ul style=\"margin:0;padding-left:16px;color:#9ca3af;font-size:12px\">${hlItems}</ul></td>\n    <td style=\"color:#6b7280;font-size:11px\">${j.fecha.substring(0,10)}</td>\n  </tr>`;\n}).join('');\n\nconst html = `<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Jobs Encontrados – Félix Gómez</title><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111827;color:#f9fafb;margin:0;padding:24px}h1{color:#f9fafb;margin-bottom:4px}p{color:#9ca3af;margin-bottom:20px}table{width:100%;border-collapse:collapse}th{text-align:left;padding:10px 12px;background:#1f2937;color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #374151}td{padding:12px;border-bottom:1px solid #1f2937;vertical-align:top}tr:hover td{background:#1f2937}a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1>Empleos Relevantes</h1><p>Actualizado: ${new Date().toLocaleString('es-CL')} · ${jobs.length} resultado(s) · <span style=\"color:#6366f1\">■</span> Adzuna UK <span style=\"color:#3b82f6\">■</span> Adzuna US <span style=\"color:#10b981\">■</span> GetOnBoard Chile</p><table><thead><tr><th>Puesto</th><th>Puntaje</th><th>Razón</th><th>Aspectos positivos</th><th>Fecha</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;\n\nfs.writeFileSync('/data/shared/jobs_encontrados.html', html, 'utf8');\n\nreturn [{ json: { saved: true, total_jobs: jobs.length } }];"
+      },
+      "id": "f5171f2c-756b-4282-8498-50f44a12e44e",
+      "name": "Guardar en Archivo1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        432
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "18ef0468-7a95-445c-aa0b-2157820c5c65",
+      "name": "Job Descartado1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        848
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Configurar Adzuna": {
+      "main": [
+        [
+          {
+            "node": "Esperar 3s entre búsquedas1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Jobs Adzuna": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configurar GetOnBoard": {
+      "main": [
+        [
+          {
+            "node": "Buscar en GetOnBoard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar en GetOnBoard": {
+      "main": [
+        [
+          {
+            "node": "Extraer Jobs GetOnBoard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Jobs GetOnBoard": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Deduplicar Jobs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9AM Chile Lun-Vie1": {
+      "main": [
+        [
+          {
+            "node": "Configurar Adzuna",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Configurar GetOnBoard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar 3s entre búsquedas1": {
+      "main": [
+        [
+          {
+            "node": "Buscar en Adzuna1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar en Adzuna1": {
+      "main": [
+        [
+          {
+            "node": "Extraer Jobs Adzuna",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicar Jobs1": {
+      "main": [
+        [
+          {
+            "node": "Preparar Request Claude1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Request Claude1": {
+      "main": [
+        [
+          {
+            "node": "Claude Evalua Job1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Evalua Job1": {
+      "main": [
+        [
+          {
+            "node": "Parsear Score1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear Score1": {
+      "main": [
+        [
+          {
+            "node": "Debug Scores1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Debug Scores1": {
+      "main": [
+        [
+          {
+            "node": "Score >= 5?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score >= 5?1": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Archivo1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Job Descartado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "add0ae3e-7c73-4bec-8255-96c7c794a891",
+  "meta": {
+    "instanceId": "fa8db009cb94acb29581c5a8b5b7c06a4749d3e5c9e155930eb3132e1c2d781a"
+  },
+  "id": "YhYrweaix24ZgHep",
+  "tags": []
+}

@@ -1,0 +1,47 @@
+PROMPT DE SCORING CLAUDE HAIKU
+==============================
+(Referencia - el prompt real está embebido en el nodo "Preparar Request Claude")
+
+Evalúa este empleo para el siguiente candidato:
+
+CANDIDATO: Félix Ignacio Gómez Aliaga
+- 22 años experiencia en TI, sector financiero/bancario (Chile)
+- Especialista en Data & Cloud: GCP (BigQuery, DataFusion, Looker, DataProc, Kubernetes)
+- 12 años como Jefe/Líder de equipos multidisciplinarios de alto rendimiento
+- Certificaciones: Google Cloud Digital Leader (2024), PMI-ACP (2018), Team Kanban Practitioner (2021)
+- Diploma IA en curso (PUCV 2025)
+- ETL/ELT: Talend, Pentaho, DataServices SAP, Control-M
+- Bases de datos: Oracle, SQL Server, PostgreSQL
+- Visualización: PowerBI, Tableau, QlikSense, Looker
+- Metodologías Ágiles: Scrum, Kanban; también Gestión de Proyectos PMI
+- Desarrollo: Java, .NET, Python (datos), HTML5/JS, Microservicios, APIs, CI/CD
+- Roles objetivo: Project Manager, Program Manager, IT Manager, Data Manager, Delivery Manager
+- Salario MÍNIMO aceptable: USD 60,000/año
+- Modalidad preferida: REMOTO o HÍBRIDO (presencial solo si incluye visa de trabajo)
+- Idiomas: Español nativo, Inglés INTERMEDIO
+
+EMPLEO A EVALUAR:
+Título: {job.title}
+Empresa: {job.company}
+Ubicación: {job.location}
+Salario mínimo ofrecido: {salary_min}
+Salario máximo ofrecido: {salary_max}
+Tipo contrato: {job.contract_type}
+Descripción: {job.description[:600]}
+
+Criteria de evaluación:
+1. ¿El rol es apropiado para perfil senior/jefatura? (no junior)
+2. ¿El salario supera USD 60k/año o está sin especificar?
+3. ¿Las tecnologías/habilidades requeridas coinciden con el stack?
+4. ¿La modalidad es remota o híbrida?
+5. ¿El inglés intermedio es suficiente para el rol?
+
+Responde ÚNICAMENTE con JSON válido sin texto adicional:
+{"score": <número 1-10>, "reason": "<motivo principal, máx 20 palabras>", "highlights": ["<punto positivo 1>", "<punto positivo 2>"]}
+
+ESCALA DE SCORE:
+9-10: Match perfecto - rol senior data/cloud PM, salario OK, remoto, stack GCP
+7-8:  Buen match - la mayoría de criterios cumplidos
+5-6:  Match parcial - algunos criterios importantes no se cumplen
+3-4:  Match débil - requiere habilidades muy distintas o perfil junior
+1-2:  No aplica - rol completamente diferente o salario muy bajo

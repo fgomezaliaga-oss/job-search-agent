@@ -1,0 +1,80 @@
+{
+  "schedule": {
+    "cron": "0 12 * * 1-5",
+    "description": "Lunes a Viernes 9:00 AM Chile (UTC-3)",
+    "timezone": "America/Santiago"
+  },
+  "adzuna": {
+    "base_url": "https://api.adzuna.com/v1/api/jobs",
+    "results_per_page": 20,
+    "sort_by": "date",
+    "full_time": 1,
+    "searches": [
+      {
+        "country": "us",
+        "what": "project manager data cloud GCP",
+        "what_exclude": "junior intern entry level"
+      },
+      {
+        "country": "gb",
+        "what": "program manager data engineering agile",
+        "what_exclude": "junior intern entry level"
+      },
+      {
+        "country": "au",
+        "what": "IT manager big data cloud agile",
+        "what_exclude": "junior intern entry level"
+      },
+      {
+        "country": "ca",
+        "what": "delivery manager cloud data fintech",
+        "what_exclude": "junior intern entry level"
+      }
+    ]
+  },
+  "scoring": {
+    "model": "claude-haiku-4-5-20251001",
+    "min_score_to_notify": 7,
+    "max_tokens": 300
+  },
+  "candidate": {
+    "name": "Félix Ignacio Gómez Aliaga",
+    "min_salary_usd": 60000,
+    "preferred_modality": ["remote", "hybrid"],
+    "target_roles": [
+      "Project Manager",
+      "Program Manager",
+      "IT Manager",
+      "Data Manager",
+      "Delivery Manager",
+      "Head of Data",
+      "Engineering Manager"
+    ],
+    "key_skills": [
+      "GCP", "BigQuery", "DataFusion", "Looker",
+      "Agile", "Scrum", "Kanban", "PMI",
+      "ETL", "Data Warehouse", "Data Lakehouse",
+      "CI/CD", "Microservices", "APIs"
+    ],
+    "languages": {
+      "spanish": "native",
+      "english": "intermediate"
+    }
+  },
+  "notifications": {
+    "channel": "whatsapp",
+    "provider": "callmebot",
+    "phone": "56994424695",
+    "api_url": "https://api.callmebot.com/whatsapp.php"
+  },
+  "deduplication": {
+    "storage": "n8n_workflow_static_data",
+    "max_cached_ids": 1000
+  },
+  "n8n_variables_required": [
+    "ADZUNA_APP_ID",
+    "ADZUNA_APP_KEY",
+    "ANTHROPIC_API_KEY",
+    "CALLMEBOT_API_KEY"
+  ]
+}
